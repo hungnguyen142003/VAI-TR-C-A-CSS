@@ -1,0 +1,684 @@
+<!-- ... existing code ... -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chấm điểm Tiết 1 CSS - Lớp 12A7 | THCS - THPT Hà Thành</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<!-- ... existing code ... -->
+      <div class="inline-block bg-amber-300 text-slate-950 text-xs font-extrabold uppercase tracking-wide px-3 py-1 rounded-full mb-2">
+        TIẾT 1 – MỨC ĐỘ NHẬN BIẾT &amp; HIỂU • CHẾ ĐỘ CHẤM ĐIỂM TẠI LỚP
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+        CHỦ ĐỀ: KHÁI NIỆM, VAI TRÒ CỦA CSS
+      </h1>
+      <p class="text-sm sm:text-base text-blue-100 max-w-3xl mx-auto">
+        Học tập &amp; chấm điểm tự động dành cho học sinh <strong>Lớp 12A7</strong> — So sánh HTML thuần và có CSS, nhận diện cấu trúc quy tắc CSS, làm bài nhận biết/hiểu và tổng hợp điểm thang 10 ngay trên lớp.
+      </p>
+    </div>
+  </header>
+
+  <!-- Thanh điều hướng nhanh cho các khu vực chấm điểm của Tiết 1 -->
+  <nav aria-label="Điều hướng Tiết 1" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-3 py-2.5 shadow-sm">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <a href="#so-sanh" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-blue-700 hover:text-white transition">1. HTML thuần vs. Có CSS</a>
+      <a href="#cau-truc" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-blue-700 hover:text-white transition">2. Cấu trúc quy tắc CSS</a>
+      <a href="#pht1-pht2" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-blue-700 hover:text-white transition">3. PHT 1 &amp; PHT 2</a>
+      <a href="#cau-hoi-hieu" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-blue-700 hover:text-white transition">4. Câu hỏi hiểu Tiết 1</a>
+      <a href="#bang-diem" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-700 hover:text-white transition">5. Bảng điểm tổng kết</a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Thanh thông tin học sinh / nhóm lớp 12A7 phục vụ chấm điểm -->
+    <section aria-label="Thông tin học sinh hoặc nhóm lớp 12A7" class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-extrabold uppercase tracking-wide text-blue-900 bg-blue-100 px-3 py-1 rounded-full">
+          TIẾT 1 – MỨC ĐỘ NHẬN BIẾT &amp; HIỂU • CHẤM ĐIỂM TẠI LỚP 12A7
+        </span>
+        <span class="text-xs sm:text-sm text-blue-800 font-medium">
+          Môn Tin học 12 – Trường THCS – THPT Hà Thành
+        </span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label for="hsName" class="block text-sm font-bold text-blue-950 mb-1.5">Họ và tên học sinh / Nhóm:</label>
+          <input
+            type="text"
+            id="hsName"
+            oninput="refreshScoreboard()"
+            placeholder="Ví dụ: Nguyễn Minh Anh / Nhóm 1"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div>
+          <label for="hsClass" class="block text-sm font-bold text-blue-950 mb-1.5">Lớp:</label>
+          <input
+            type="text"
+            id="hsClass"
+            value="12A7"
+            oninput="refreshScoreboard()"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div>
+          <label for="hsMode" class="block text-sm font-bold text-blue-950 mb-1.5">Hình thức chấm điểm:</label>
+          <select
+            id="hsMode"
+            onchange="refreshScoreboard()"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="Cá nhân">Cá nhân</option>
+            <option value="Cặp đôi">Cặp đôi</option>
+            <option value="Nhóm 5 HS">Nhóm 5 HS</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 1: SO SÁNH TRỰC QUAN HTML THUẦN VS. CÓ CSS -->
+    <section id="so-sanh" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+<!-- ... existing code ... -->
+      <!-- Hộp hiển thị giải thích thành phần được bấm chọn -->
+      <div id="ruleExplanationBox" class="p-4 rounded-xl border border-sky-200 bg-sky-50 text-slate-800 mb-4">
+        <div id="rulePartTitle" class="font-bold text-blue-950 text-base mb-1">
+          Bộ chọn (Selector): h2.tieu-de
+        </div>
+        <p id="rulePartDesc" class="text-sm text-slate-700 m-0">
+          Xác định các phần tử HTML sẽ được áp dụng quy tắc định dạng. Ở ví dụ này, quy tắc nhắm tới các thẻ h2 có lớp (class) là tieu-de.
+        </p>
+      </div>
+
+      <!-- Phần kiểm tra nhanh cấu trúc quy tắc CSS (tính vào mục Khám phá & Cấu trúc quy tắc - 2,0 điểm) -->
+      <div class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/60">
+        <p class="font-semibold text-slate-900 text-sm sm:text-base mb-2.5">
+          Kiểm tra cấu trúc quy tắc CSS (tính điểm mục Khám phá &amp; Cấu trúc quy tắc):
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <p class="font-medium text-slate-800 mb-1.5">1. Trong quy tắc <code class="px-1 rounded bg-white border border-slate-300">p { color: #0f172a; font-size: 16px; }</code>, phần nằm trong dấu <code class="px-1 rounded bg-white border border-slate-300">{ ... }</code> gọi là gì?</p>
+            <label class="flex items-center gap-2 mb-1 cursor-pointer">
+              <input type="radio" name="struct_q1" value="a" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>A. Khối khai báo gồm các cặp <em>thuộc tính : giá trị;</em></span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="struct_q1" value="b" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>B. Tên tệp HTML chứa nội dung trang web</span>
+            </label>
+          </div>
+          <div>
+            <p class="font-medium text-slate-800 mb-1.5">2. Cú pháp chuẩn của một quy tắc CSS cơ bản là:</p>
+            <label class="flex items-center gap-2 mb-1 cursor-pointer">
+              <input type="radio" name="struct_q2" value="a" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>A. <code>bộ_chọn { thuộc_tính: giá_trị; }</code></span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="struct_q2" value="b" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>B. <code>&lt;bộ_chọn&gt; thuộc_tính = "giá_trị"&lt;/bộ_chọn&gt;</code></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 3: PHIẾU HỌC TẬP SỐ 1 & PHIẾU HỌC TẬP SỐ 2 -->
+    <section id="pht1-pht2" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <span class="inline-block bg-teal-100 text-teal-900 text-xs font-bold px-3 py-1 rounded-full mb-2">
+        KHU VỰC 3 • PHIẾU HỌC TẬP SỐ 1 &amp; PHIẾU HỌC TẬP SỐ 2
+      </span>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1.5">
+        Nhận diện vai trò CSS, 3 cách dùng &amp; thuộc tính cơ bản
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 mb-4">
+        Hoàn thành các câu hỏi của Phiếu học tập số 1 (2,5 điểm) và Phiếu học tập số 2 (2,5 điểm) để hệ thống tự động tính điểm.
+      </p>
+
+      <!-- Phiếu học tập số 1: 3 câu (2,5 điểm) -->
+      <div class="mb-6">
+        <h3 class="text-base sm:text-lg font-bold text-blue-950 mb-3">A. Phiếu học tập số 1 — Khái niệm, vai trò &amp; 3 cách áp dụng CSS (2,5 điểm)</h3>
+        <div class="space-y-3.5">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+            <p class="font-semibold text-slate-900 mb-2">Câu PHT1.1. Vai trò nổi bật nhất của CSS khi thiết kế trang web là gì?</p>
+            <div class="space-y-1.5 text-sm">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="pht1_q1" value="a" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+                <span>A. Quy định cách trình bày giao diện, tách biệt nội dung và định dạng giúp trang web đẹp và dễ đồng bộ</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="pht1_q1" value="b" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+                <span>B. Tạo cơ sở dữ liệu lưu trữ tài khoản đăng nhập của người dùng</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="pht1_q1" value="c" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+                <span>C. Thay thế hoàn toàn các thẻ HTML tạo nội dung</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+            <p class="font-semibold text-slate-900 mb-2">Câu PHT1.2. Cách áp dụng CSS nào dùng tệp <code class="px-1 rounded bg-slate-200">.css</code> riêng liên kết qua thẻ <code class="px-1 rounded bg-slate-200">&lt;link&gt;</code> trong <code class="px-1 rounded bg-slate-200">&lt;head&gt;</code>?</p>
+            <div class="space-y-1.5 text-sm">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="pht1_q2" value="a" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+                <span>A. Inline CSS</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="pht1_q2" value="b" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+                <span>B. Internal CSS</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="pht1_q2" value="c" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+                <span>C. External CSS</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+            <p class="font-semibold text-slate-900 mb-2">Câu PHT1.3. Điền từ/thuật ngữ phù hợp vào chỗ trống:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+              <div>
+                <label for="fillRole" class="block font-medium text-slate-700 mb-1">
+                  CSS tách biệt nội dung (HTML) khỏi phần <strong>...........</strong> giao diện.
+                </label>
+                <input type="text" id="fillRole" oninput="refreshScoreboard()" placeholder="Gợi ý: trình bày hoặc định dạng" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+              <div>
+                <label for="fillInline" class="block font-medium text-slate-700 mb-1">
+                  Inline CSS viết trực tiếp qua thuộc tính <strong>...........</strong> trên thẻ HTML.
+                </label>
+                <input type="text" id="fillInline" oninput="refreshScoreboard()" placeholder="Gợi ý: style" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phiếu học tập số 2: 4 thuộc tính cơ bản (2,5 điểm) -->
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-blue-950 mb-3">B. Phiếu học tập số 2 — Nhận diện chức năng các thuộc tính CSS cơ bản (2,5 điểm)</h3>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+          <p class="font-semibold text-slate-900 text-sm sm:text-base mb-2.5">Chọn đúng chức năng của từng thuộc tính CSS cơ bản:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <div>
+              <label for="recColor" class="block font-semibold text-slate-800 mb-1">1. color</label>
+              <select id="recColor" onchange="refreshScoreboard()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                <option value="">-- Chọn chức năng --</option>
+                <option value="color">Thiết lập màu chữ cho phần tử</option>
+                <option value="bg">Thiết lập màu nền cho phần tử</option>
+                <option value="size">Quy định cỡ chữ hiển thị</option>
+                <option value="align">Căn chỉnh lề ngang văn bản</option>
+              </select>
+            </div>
+            <div>
+              <label for="recBg" class="block font-semibold text-slate-800 mb-1">2. background-color</label>
+              <select id="recBg" onchange="refreshScoreboard()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                <option value="">-- Chọn chức năng --</option>
+                <option value="color">Thiết lập màu chữ cho phần tử</option>
+                <option value="bg">Thiết lập màu nền cho phần tử</option>
+                <option value="size">Quy định cỡ chữ hiển thị</option>
+                <option value="align">Căn chỉnh lề ngang văn bản</option>
+              </select>
+            </div>
+            <div>
+              <label for="recSize" class="block font-semibold text-slate-800 mb-1">3. font-size</label>
+              <select id="recSize" onchange="refreshScoreboard()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                <option value="">-- Chọn chức năng --</option>
+                <option value="color">Thiết lập màu chữ cho phần tử</option>
+                <option value="bg">Thiết lập màu nền cho phần tử</option>
+                <option value="size">Quy định cỡ chữ hiển thị</option>
+                <option value="align">Căn chỉnh lề ngang văn bản</option>
+              </select>
+            </div>
+            <div>
+              <label for="recAlign" class="block font-semibold text-slate-800 mb-1">4. text-align</label>
+              <select id="recAlign" onchange="refreshScoreboard()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                <option value="">-- Chọn chức năng --</option>
+                <option value="color">Thiết lập màu chữ cho phần tử</option>
+                <option value="bg">Thiết lập màu nền cho phần tử</option>
+                <option value="size">Quy định cỡ chữ hiển thị</option>
+                <option value="align">Căn chỉnh lề ngang văn bản</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" onclick="checkUnderstandExercises()" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Chấm &amp; kiểm tra PHT 1 &amp; PHT 2
+        </button>
+      </div>
+      <div id="understandFeedback" role="status" class="hidden mt-3 p-4 rounded-xl text-sm leading-relaxed"></div>
+    </section>
+
+    <!-- KHU VỰC 4: CÂU HỎI HIỂU TIẾT 1 (3,0 ĐIỂM) -->
+    <section id="cau-hoi-hieu" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full mb-2">
+        KHU VỰC 4 • CÂU HỎI HIỂU TIẾT 1 (3,0 ĐIỂM)
+      </span>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1.5">
+        Câu hỏi củng cố mức độ hiểu cuối Tiết 1
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 mb-4">
+        Trả lời 3 câu hỏi hiểu dưới đây (mỗi câu 1,0 điểm) để hoàn thiện thang điểm 10 của Tiết 1.
+      </p>
+
+      <div class="space-y-3.5">
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+          <p class="font-semibold text-slate-900 mb-2">Câu hiểu 1. Trong quy tắc CSS, dấu hai chấm (:) và dấu chấm phẩy (;) có chức năng gì?</p>
+          <div class="space-y-1.5 text-sm">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t1_q1" value="a" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>A. Dấu (:) ngăn cách tên thuộc tính với giá trị; dấu (;) kết thúc một khai báo thuộc tính</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t1_q1" value="b" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>B. Dấu (:) dùng để mở thẻ HTML; dấu (;) dùng để đóng thẻ HTML</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t1_q1" value="c" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>C. Cả hai dấu đều dùng để đặt tên lớp CSS</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+          <p class="font-semibold text-slate-900 mb-2">Câu hiểu 2. Vì sao sử dụng CSS giúp tiết kiệm thời gian và công sức khi chỉnh sửa nhiều trang web?</p>
+          <div class="space-y-1.5 text-sm">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t1_q2" value="a" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>A. Vì chỉ cần sửa quy tắc CSS chung ở một nơi là nhiều trang có thể cập nhật đồng bộ</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t1_q2" value="b" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>B. Vì CSS tự động sinh nội dung mới cho từng trang</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t1_q2" value="c" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>C. Vì dùng CSS thì không cần lưu tệp trên máy tính</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+          <p class="font-semibold text-slate-900 mb-2">Câu hiểu 3. Khi dùng thẻ <code class="px-1 rounded bg-slate-200">&lt;style&gt;</code> đặt ngay trong phần <code class="px-1 rounded bg-slate-200">&lt;head&gt;</code> của một tệp HTML, đó là cách áp dụng CSS nào?</p>
+          <div class="space-y-1.5 text-sm">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t1_q3" value="a" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>A. Internal CSS</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t1_q3" value="b" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>B. Inline CSS</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t1_q3" value="c" onchange="refreshScoreboard()" class="w-4 h-4 text-blue-600" />
+              <span>C. External CSS</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" onclick="checkTier1WrapUp()" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Chấm câu hỏi hiểu Tiết 1
+        </button>
+      </div>
+      <div id="wrapUpFeedback" role="status" class="hidden mt-3 p-3.5 rounded-xl text-sm font-semibold"></div>
+    </section>
+
+    <!-- KHU VỰC 5: BẢNG TÍNH ĐIỂM & TỔNG KẾT ĐIỂM TẠI LỚP (THANG ĐIỂM 10) -->
+    <section id="bang-diem" class="bg-white border-2 border-emerald-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full mb-2">
+        KHU VỰC 5 • CHẤM ĐIỂM TỰ ĐỘNG &amp; TỔNG KẾT TẠI LỚP (THANG ĐIỂM 10)
+      </span>
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1.5">
+        Bảng tính điểm &amp; tổng kết kết quả Tiết 1 – Lớp 12A7
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 mb-4">
+        Điểm được tính tự động theo 4 phần trên thang điểm 10. Giáo viên hoặc học sinh có thể bấm <strong>Xem phiếu điểm tổng kết</strong>, <strong>Sao chép kết quả điểm</strong> hoặc <strong>Tải biên bản điểm (.txt)</strong> để ghi nhận điểm ngay tại lớp.
+      </p>
+
+      <!-- Thẻ tổng điểm nhanh -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+          <div class="text-xs font-bold uppercase text-blue-800 mb-1">Tổng điểm Tiết 1</div>
+          <div id="totalScoreDisplay" class="text-2xl sm:text-3xl font-extrabold text-blue-950">0,0 / 10,0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold uppercase text-slate-600 mb-1">Số câu đúng tổng cộng</div>
+          <div id="correctCountDisplay" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0 / 11 câu</div>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="text-xs font-bold uppercase text-emerald-800 mb-1">Xếp loại mức độ hiểu</div>
+          <div id="rankDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-900">Cần ôn thêm</div>
+        </div>
+      </div>
+
+      <!-- Bảng chi tiết từng mục -->
+      <div class="overflow-x-auto mb-4">
+        <table class="w-full border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800">
+              <th class="border border-slate-300 px-3.5 py-2.5 text-left font-bold">Nội dung đánh giá Tiết 1</th>
+              <th class="border border-slate-300 px-3.5 py-2.5 text-center font-bold">Số câu đúng</th>
+              <th class="border border-slate-300 px-3.5 py-2.5 text-center font-bold">Điểm thành phần</th>
+              <th class="border border-slate-300 px-3.5 py-2.5 text-center font-bold">Điểm tối đa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-slate-300 px-3.5 py-2 font-medium">1. Khám phá / Cấu trúc quy tắc CSS</td>
+              <td id="rowStructCorrect" class="border border-slate-300 px-3.5 py-2 text-center">0 / 2</td>
+              <td id="rowStructScore" class="border border-slate-300 px-3.5 py-2 text-center font-bold text-blue-900">0,0</td>
+              <td class="border border-slate-300 px-3.5 py-2 text-center font-semibold">2,0</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-3.5 py-2 font-medium">2. Phiếu học tập số 1 (Khái niệm, vai trò &amp; 3 cách dùng)</td>
+              <td id="rowPht1Correct" class="border border-slate-300 px-3.5 py-2 text-center">0 / 4</td>
+              <td id="rowPht1Score" class="border border-slate-300 px-3.5 py-2 text-center font-bold text-blue-900">0,0</td>
+              <td class="border border-slate-300 px-3.5 py-2 text-center font-semibold">2,5</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-3.5 py-2 font-medium">3. Phiếu học tập số 2 (Thuộc tính CSS cơ bản)</td>
+              <td id="rowPht2Correct" class="border border-slate-300 px-3.5 py-2 text-center">0 / 4</td>
+              <td id="rowPht2Score" class="border border-slate-300 px-3.5 py-2 text-center font-bold text-blue-900">0,0</td>
+              <td class="border border-slate-300 px-3.5 py-2 text-center font-semibold">2,5</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-300 px-3.5 py-2 font-medium">4. Câu hỏi hiểu Tiết 1</td>
+              <td id="rowUnderCorrect" class="border border-slate-300 px-3.5 py-2 text-center">0 / 3</td>
+              <td id="rowUnderScore" class="border border-slate-300 px-3.5 py-2 text-center font-bold text-blue-900">0,0</td>
+              <td class="border border-slate-300 px-3.5 py-2 text-center font-semibold">3,0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Ghi chú nhận xét ngắn của GV / HS khi chấm tại lớp -->
+      <div class="mb-4">
+        <label for="teacherNote" class="block text-sm font-semibold text-slate-800 mb-1">
+          Ghi chú nhận xét nhanh tại lớp (tùy chọn):
+        </label>
+        <input
+          type="text"
+          id="teacherNote"
+          oninput="refreshScoreboard()"
+          placeholder="Ví dụ: Nắm vững vai trò CSS và 4 thuộc tính cơ bản, cần ôn thêm cú pháp dấu chấm phẩy (;)"
+          class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        />
+      </div>
+
+      <!-- Các nút thao tác chấm điểm nhanh ngay trên lớp -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="toggleScoreSheet()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Xem phiếu điểm tổng kết
+        </button>
+        <button type="button" onclick="copyScoreSummary()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Sao chép kết quả điểm
+        </button>
+        <button type="button" onclick="downloadScoreReportTxt()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          Tải biên bản điểm (.txt)
+        </button>
+        <span id="scoreActionStatus" class="text-xs sm:text-sm font-semibold text-emerald-800"></span>
+      </div>
+
+      <!-- Khung hiển thị phiếu điểm tổng kết dạng văn bản rõ ràng -->
+      <div id="scoreSheetBox" class="hidden mt-4 p-4 rounded-xl border border-slate-300 bg-slate-50">
+        <div class="text-xs font-bold uppercase tracking-wide text-slate-600 mb-2">
+          Phiếu điểm tổng kết Tiết 1 (Sẵn sàng ghi sổ điểm / dán vào bảng theo dõi lớp 12A7)
+        </div>
+        <pre id="scoreSheetText" class="text-xs sm:text-sm font-mono whitespace-pre-wrap text-slate-900 bg-white p-3.5 rounded-lg border border-slate-200 m-0"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs sm:text-sm text-slate-500 py-6 px-4">
+    TIẾT 1 – MỨC ĐỘ NHẬN BIẾT &amp; HIỂU • CHẤM ĐIỂM TẠI LỚP • Chủ đề: Khái niệm, vai trò của CSS • Tin học 12 • Lớp 12A7 • THCS – THPT Hà Thành
+  </footer>
+
+  <script>
+// ... existing code ...
+    function showBox(id, ok, htmlText) {
+      const box = document.getElementById(id);
+      box.classList.remove("hidden", "bg-emerald-100", "text-emerald-950", "border-emerald-300", "bg-amber-100", "text-amber-950", "border-amber-300");
+      box.classList.add("border");
+      if (ok) {
+        box.classList.add("bg-emerald-100", "text-emerald-950", "border-emerald-300");
+      } else {
+        box.classList.add("bg-amber-100", "text-amber-950", "border-amber-300");
+      }
+      box.innerHTML = htmlText;
+    }
+
+    // Tính điểm chi tiết theo 4 phần trên thang điểm 10 cho Tiết 1
+    function calculateTier1Scores() {
+      // Phần 1: Khám phá / Cấu trúc quy tắc CSS (2 câu, tối đa 2,0 điểm -> mỗi câu 1,0 điểm)
+      const st1 = document.querySelector('input[name="struct_q1"]:checked')?.value;
+      const st2 = document.querySelector('input[name="struct_q2"]:checked')?.value;
+      let structCorrect = 0;
+      if (st1 === "a") structCorrect++;
+      if (st2 === "a") structCorrect++;
+      const structScore = (structCorrect / 2) * 2.0;
+
+      // Phần 2: Phiếu học tập số 1 (4 ý: 2 câu trắc nghiệm + 2 ô điền khuyết, tối đa 2,5 điểm)
+      const p1 = document.querySelector('input[name="pht1_q1"]:checked')?.value;
+      const p2 = document.querySelector('input[name="pht1_q2"]:checked')?.value;
+      const roleVal = document.getElementById("fillRole").value.trim().toLowerCase();
+      const inlineVal = document.getElementById("fillInline").value.trim().toLowerCase();
+      let pht1Correct = 0;
+      if (p1 === "a") pht1Correct++;
+      if (p2 === "c") pht1Correct++;
+      if (roleVal.includes("trình bày") || roleVal.includes("định dạng")) pht1Correct++;
+      if (inlineVal.includes("style")) pht1Correct++;
+      const pht1Score = (pht1Correct / 4) * 2.5;
+
+      // Phần 3: Phiếu học tập số 2 (4 thuộc tính cơ bản, tối đa 2,5 điểm)
+      const propMatches = {
+        recColor: "color",
+        recBg: "bg",
+        recSize: "size",
+        recAlign: "align"
+      };
+      let pht2Correct = 0;
+      Object.keys(propMatches).forEach((id) => {
+        if (document.getElementById(id).value === propMatches[id]) pht2Correct++;
+      });
+      const pht2Score = (pht2Correct / 4) * 2.5;
+
+      // Phần 4: Câu hỏi hiểu Tiết 1 (3 câu, tối đa 3,0 điểm -> mỗi câu 1,0 điểm)
+      const u1 = document.querySelector('input[name="t1_q1"]:checked')?.value;
+      const u2 = document.querySelector('input[name="t1_q2"]:checked')?.value;
+      const u3 = document.querySelector('input[name="t1_q3"]:checked')?.value;
+      let underCorrect = 0;
+      if (u1 === "a") underCorrect++;
+      if (u2 === "a") underCorrect++;
+      if (u3 === "a") underCorrect++;
+      const underScore = (underCorrect / 3) * 3.0;
+
+      const totalScore = Number((structScore + pht1Score + pht2Score + underScore).toFixed(1));
+      const totalCorrect = structCorrect + pht1Correct + pht2Correct + underCorrect;
+      const totalItems = 13;
+      const rank = totalScore >= 7.0 ? "Nhận biết tốt" : "Cần ôn thêm";
+
+      return {
+        structCorrect,
+        structScore,
+        pht1Correct,
+        pht1Score,
+        pht2Correct,
+        pht2Score,
+        underCorrect,
+        underScore,
+        totalScore,
+        totalCorrect,
+        totalItems,
+        rank
+      };
+    }
+
+    function formatViScore(num) {
+      return Number(num).toFixed(1).replace(".", ",");
+    }
+
+    function buildScoreSheetText(data) {
+      const name = document.getElementById("hsName").value.trim() || "Chưa nhập họ tên / nhóm";
+      const cls = document.getElementById("hsClass").value.trim() || "12A7";
+      const mode = document.getElementById("hsMode").value;
+      const note = document.getElementById("teacherNote").value.trim() || "Không có";
+
+      return (
+`PHIẾU ĐIỂM TIẾT 1 – MÔN TIN HỌC 12 (TRƯỜNG THCS – THPT HÀ THÀNH)
+Chủ đề: Khái niệm, vai trò của CSS (Phạm vi Tiết 1: Nhận biết & hiểu)
+Học sinh / Nhóm: ${name} | Lớp: ${cls} | Hình thức: ${mode}
+------------------------------------------------------------
+1. Khám phá / Cấu trúc quy tắc CSS: ${data.structCorrect}/2 câu — ${formatViScore(data.structScore)}/2,0 điểm
+2. Phiếu học tập số 1: ${data.pht1Correct}/4 ý — ${formatViScore(data.pht1Score)}/2,5 điểm
+3. Phiếu học tập số 2: ${data.pht2Correct}/4 thuộc tính — ${formatViScore(data.pht2Score)}/2,5 điểm
+4. Câu hỏi hiểu Tiết 1: ${data.underCorrect}/3 câu — ${formatViScore(data.underScore)}/3,0 điểm
+------------------------------------------------------------
+Tổng câu đúng: ${data.totalCorrect}/${data.totalItems} ý
+Tổng điểm: ${formatViScore(data.totalScore)} / 10,0 điểm
+Xếp loại mức độ hiểu: ${data.rank}
+Ghi chú nhận xét: ${note}`
+      );
+    }
+
+    // Cập nhật giao diện bảng điểm và phiếu điểm tổng kết
+    function refreshScoreboard() {
+      const data = calculateTier1Scores();
+
+      document.getElementById("totalScoreDisplay").textContent = `${formatViScore(data.totalScore)} / 10,0`;
+      document.getElementById("correctCountDisplay").textContent = `${data.totalCorrect} / ${data.totalItems} ý`;
+
+      const rankEl = document.getElementById("rankDisplay");
+      rankEl.textContent = data.rank;
+      if (data.totalScore >= 7.0) {
+        rankEl.className = "text-lg sm:text-xl font-extrabold text-emerald-800";
+      } else {
+        rankEl.className = "text-lg sm:text-xl font-extrabold text-amber-800";
+      }
+
+      document.getElementById("rowStructCorrect").textContent = `${data.structCorrect} / 2`;
+      document.getElementById("rowStructScore").textContent = formatViScore(data.structScore);
+
+      document.getElementById("rowPht1Correct").textContent = `${data.pht1Correct} / 4`;
+      document.getElementById("rowPht1Score").textContent = formatViScore(data.pht1Score);
+
+      document.getElementById("rowPht2Correct").textContent = `${data.pht2Correct} / 4`;
+      document.getElementById("rowPht2Score").textContent = formatViScore(data.pht2Score);
+
+      document.getElementById("rowUnderCorrect").textContent = `${data.underCorrect} / 3`;
+      document.getElementById("rowUnderScore").textContent = formatViScore(data.underScore);
+
+      document.getElementById("scoreSheetText").textContent = buildScoreSheetText(data);
+    }
+
+    // Kiểm tra và cập nhật điểm cho Phiếu học tập số 1 & số 2
+    function checkUnderstandExercises() {
+      refreshScoreboard();
+      const data = calculateTier1Scores();
+      const phtCombinedCorrect = data.pht1Correct + data.pht2Correct;
+      const phtCombinedScore = Number((data.pht1Score + data.pht2Score).toFixed(1));
+
+      if (phtCombinedCorrect === 8) {
+        showBox(
+          "understandFeedback",
+          true,
+          `<strong>Chính xác 8/8 ý của PHT 1 &amp; PHT 2 (${formatViScore(phtCombinedScore)}/5,0 điểm)!</strong> Bạn đã nhận biết tốt vai trò CSS, 3 cách dùng và 4 thuộc tính cơ bản.`
+        );
+      } else {
+        showBox(
+          "understandFeedback",
+          false,
+          `<strong>Đạt ${phtCombinedCorrect}/8 ý của PHT 1 &amp; PHT 2 (${formatViScore(phtCombinedScore)}/5,0 điểm).</strong> Gợi ý: CSS tách nội dung khỏi <em>trình bày/định dạng</em>; External CSS dùng tệp <code>.css</code> và thẻ <code>&lt;link&gt;</code>; Inline CSS dùng thuộc tính <code>style</code>; <code>color</code> (màu chữ), <code>background-color</code> (màu nền), <code>font-size</code> (cỡ chữ), <code>text-align</code> (căn lề ngang).`
+        );
+      }
+    }
+
+    // Kiểm tra và cập nhật điểm cho 3 câu hỏi hiểu Tiết 1
+    function checkTier1WrapUp() {
+      refreshScoreboard();
+      const data = calculateTier1Scores();
+
+      if (data.underCorrect === 3) {
+        showBox(
+          "wrapUpFeedback",
+          true,
+          `Rất tốt! Đúng cả 3/3 câu hỏi hiểu Tiết 1 (${formatViScore(data.underScore)}/3,0 điểm).`
+        );
+      } else {
+        showBox(
+          "wrapUpFeedback",
+          false,
+          `Đúng ${data.underCorrect}/3 câu hiểu Tiết 1 (${formatViScore(data.underScore)}/3,0 điểm). Đáp án chuẩn: Câu 1A – Câu 2A – Câu 3A.`
+        );
+      }
+    }
+
+    // Hiện / ẩn phiếu điểm tổng kết
+    function toggleScoreSheet() {
+      refreshScoreboard();
+      const box = document.getElementById("scoreSheetBox");
+      box.classList.toggle("hidden");
+      const status = document.getElementById("scoreActionStatus");
+      status.textContent = box.classList.contains("hidden") ? "Đã ẩn phiếu điểm tổng kết." : "Đã mở phiếu điểm tổng kết.";
+    }
+
+    // Sao chép kết quả điểm ra clipboard (kèm dự phòng)
+    function copyScoreSummary() {
+      refreshScoreboard();
+      const text = document.getElementById("scoreSheetText").textContent;
+      const status = document.getElementById("scoreActionStatus");
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          status.textContent = "Đã sao chép kết quả điểm vào bộ nhớ tạm!";
+        }).catch(() => {
+          fallbackCopyText(text, status);
+        });
+      } else {
+        fallbackCopyText(text, status);
+      }
+    }
+
+    function fallbackCopyText(text, statusEl) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "absolute";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        statusEl.textContent = "Đã sao chép kết quả điểm vào bộ nhớ tạm!";
+      } catch (err) {
+        statusEl.textContent = "Không thể tự sao chép; hãy chọn trực tiếp văn bản trong phiếu điểm.";
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Tải biên bản điểm (.txt) để lưu sổ điểm tại lớp
+    function downloadScoreReportTxt() {
+      refreshScoreboard();
+      const cls = (document.getElementById("hsClass").value.trim() || "12A7").replace(/[^\w-]/g, "_");
+      const name = (document.getElementById("hsName").value.trim() || "HocSinh_Nhom").replace(/[^\w\u00C0-\u024F\s-]/g, "").trim().replace(/\s+/g, "_");
+      const text = document.getElementById("scoreSheetText").textContent;
+
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Bien_ban_diem_Tiet1_CSS_${cls}_${name}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      document.getElementById("scoreActionStatus").textContent = "Đã tải biên bản điểm (.txt) thành công!";
+    }
+
+    // Khởi tạo trạng thái ban đầu và bảng điểm
+    updateComparisonView();
+    refreshScoreboard();
+  </script>
+</body>
+</html>
